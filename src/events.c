@@ -46,6 +46,7 @@
 #include "nunchuk.h"       /* for nunchuk_disconnected, etc */
 #include "wiiboard.h"      /* for wii_board_disconnected, etc */
 #include "tatacon.h"       /* for tatacon_disconnected, etc */
+#include "udraw.h"         // for udraw
 
 #include "os.h" /* for wiiuse_os_poll */
 
@@ -826,7 +827,10 @@ void handshake_expansion(struct wiimote_t *wm, byte *data, uint16_t len)
         wm->event = WIIUSE_TATACON_CTRL_INSERTED;
         gotIt = 1;
         break;
-
+    case EXP_ID_CODE_UDRAW:
+        udraw_handshake(wm, &wm->exp.udraw, handshake_buf, EXP_HANDSHAKE_LEN);
+        gotIt = 1;
+        break;
     default:
         WIIUSE_WARNING("Unknown expansion type. Code: 0x%x", id);
         break;

@@ -71,6 +71,7 @@
 #ifndef WIIUSE_H_INCLUDED
 #define WIIUSE_H_INCLUDED
 
+
 #define WIIUSE_MAJOR 0
 #define WIIUSE_MINOR 16
 #define WIIUSE_MICRO 0
@@ -689,6 +690,16 @@ typedef struct wii_board_t
     uint8_t use_alternate_report;
 } wii_board_t;
 
+typedef struct udraw_t {
+    uint8_t X;          // coords
+    uint8_t Y;
+    uint8_t XY_hi;      // upper bits of Y and X.
+    uint8_t P;          // pen pressure
+    uint8_t P_BL_BU;    // bit 0 is BU, 1 is BL, and 2 is P<8>
+    
+} udraw_t;
+
+
 /**
  *	@brief Generic expansion device plugged into wiimote.
  */
@@ -705,6 +716,7 @@ typedef struct expansion_t
         struct guitar_hero_3_t gh3;
         struct wii_board_t wb;
         struct tatacon_t tatacon;
+        struct udraw_t udraw;
     };
 } expansion_t;
 
@@ -774,7 +786,9 @@ typedef enum WIIUSE_EVENT_TYPE {
     WIIUSE_MOTION_PLUS_ACTIVATED,
     WIIUSE_MOTION_PLUS_REMOVED,
     WIIUSE_TATACON_CTRL_INSERTED,
-    WIIUSE_TATACON_CTRL_REMOVED
+    WIIUSE_TATACON_CTRL_REMOVED,
+    WIIUSE_UDRAW_INSERTED,
+    WIIUSE_UDRAW_REMOVED
 } WIIUSE_EVENT_TYPE;
 
 /**
