@@ -827,10 +827,13 @@ void handshake_expansion(struct wiimote_t *wm, byte *data, uint16_t len)
         wm->event = WIIUSE_TATACON_CTRL_INSERTED;
         gotIt = 1;
         break;
+
     case EXP_ID_CODE_UDRAW:
         udraw_handshake(wm, &wm->exp.udraw, handshake_buf, EXP_HANDSHAKE_LEN);
+        wm->event = WIIUSE_UDRAW_INSERTED;
         gotIt = 1;
         break;
+
     default:
         WIIUSE_WARNING("Unknown expansion type. Code: 0x%x", id);
         break;

@@ -257,6 +257,7 @@
 #define EXP_MOTION_PLUS_NUNCHUK 6 /* Motion+ in nunchuk pass-through mode */
 #define EXP_MOTION_PLUS_CLASSIC 7 /* Motion+ in classic ctr. pass-through mode */
 #define EXP_TATACON 8
+#define EXP_UDRAW 9
 /** @} */
 
 /** @brief IR correction types */
@@ -690,13 +691,28 @@ typedef struct wii_board_t
     uint8_t use_alternate_report;
 } wii_board_t;
 
+/**
+ *	@brief uDraw GameTablet "expansion" device.
+ */
 typedef struct udraw_t {
-    uint8_t X;          // coords
-    uint8_t Y;
-    uint8_t XY_hi;      // upper bits of Y and X.
-    uint8_t P;          // pen pressure
-    uint8_t P_BL_BU;    // bit 0 is BU, 1 is BL, and 2 is P<8>
+    /** @name Byte Readings */
+    /** @{ */
+    uint8_t XL;          // lower bits of X
+    uint8_t YL;          
+    uint8_t XY_hi;      // upper 4 bits are for Y. lower 4 bits are for X.
+    uint8_t PL;         // lower bits of P. 
+
+    /* the tablet has a 5th byte that always reads 0xFF? */
+    uint8_t all1s;  
+
+    uint8_t PU_BL_BU;    // Bit 0 is BU, bit 1 is BL, and bit 2 is P<8>. Rest of byte is all 1s
+    /** @} */
     
+    /** Practical values */
+    uint16_t X; // Left/Right coordinate
+    uint16_t Y; // Down/Up coordinate
+    uint16_t P; // Pen Pressure
+
 } udraw_t;
 
 
