@@ -51,6 +51,22 @@ void udraw_disconnected(struct udraw_t *udraw) {
  *	@param udraw	A pointer to a udraw_t structure.
  *	@param msg		The message specified in the event packet.
  */
-void udraw_event(struct udraw_t *wb, byte *msg){
-    // TODO: get things
+void udraw_event(struct udraw_t *udraw, byte *msg){
+    // get raw bytes
+    udraw->XL       = msg[0];
+    udraw->YL       = msg[1];
+    udraw->XY_hi    = msg[2];
+    udraw->PL       = msg[3];
+    //byte 4 is nothing
+    udraw->PU_BL_BU = msg[5];
+
+    // construct usable values
+    // pen location
+    udraw->X = udraw->XL | ((udraw->XY_hi & 0x0F) << 8);
+    udraw->Y = udraw->YL | ((udraw->XY_hi & 0xF0) << (8-4));  
+    // pen pressure
+    udraw->P = udraw->PL | ((udraw->PU_BL_BU & 0x04) << (8-2));
+    // pen button 
+    udraw->btns = udraw->PU_BL_BU & 0x03;
 }
+

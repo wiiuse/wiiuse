@@ -236,6 +236,13 @@
 #define TATACON_BUTTON_ALL              0x78
 /** @} */
 
+/** @name uDraw button masks */
+/** @{ */
+#define UDRAW_BUTTON_LOWER              0x01
+#define UDRAW_BUTTON_UPPER              0x02
+
+/** @} */
+
 /** @name Wiimote option flags */
 /** @{ */
 #define WIIUSE_SMOOTHING     0x01
@@ -701,17 +708,16 @@ typedef struct udraw_t {
     uint8_t YL;          
     uint8_t XY_hi;      // upper 4 bits are for Y. lower 4 bits are for X.
     uint8_t PL;         // lower bits of P. 
-
     /* the tablet has a 5th byte that always reads 0xFF? */
-    uint8_t all1s;  
-
+    // uint8_t all1s;  
     uint8_t PU_BL_BU;    // Bit 0 is BU, bit 1 is BL, and bit 2 is P<8>. Rest of byte is all 1s
     /** @} */
     
     /** Practical values */
-    uint16_t X; // Left/Right coordinate
-    uint16_t Y; // Down/Up coordinate
-    uint16_t P; // Pen Pressure
+    uint16_t X;     // Left/Right coordinate
+    uint16_t Y;     // Down/Up coordinate
+    uint16_t P;     // Pen Pressure
+    uint8_t btns;   // Pen Buttons. use UDRAW_BUTTON_LOWER and UDRAW_BUTTON_UPPER bitmasks to read buttons
 
 } udraw_t;
 
