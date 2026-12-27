@@ -35,13 +35,22 @@ int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, uns
 
     return 1;
 }
+/**
+ *	@brief The udraw tablet disconnected.
+ *
+ *	@param udraw    A pointer to a udraw_t structure.
+ */
+void udraw_disconnected(struct udraw_t *udraw) { 
+    memset(udraw, 0, sizeof(struct udraw_t)); 
+}
+
 
 /**
- *	@brief Handle wii board event.
+ *	@brief Handle udraw event.
  *
- *	@param wb		A pointer to a wii_board_t structure.
+ *	@param udraw	A pointer to a udraw_t structure.
  *	@param msg		The message specified in the event packet.
  */
-void wii_board_event(struct wii_board_t *wb, byte *msg){
+void udraw_event(struct udraw_t *wb, byte *msg){
     // TODO: get things
 }
