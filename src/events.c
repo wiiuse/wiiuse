@@ -686,6 +686,9 @@ static void handle_expansion(struct wiimote_t *wm, byte *msg)
     case EXP_TATACON:
         tatacon_event(&wm->exp.tatacon, msg);
         break;
+    case EXP_UDRAW:
+        udraw_event(&wm->exp.udraw, msg);
+        break;
     default:
         break;
     }
@@ -901,6 +904,10 @@ void disable_expansion(struct wiimote_t *wm)
         tatacon_disconnected(&wm->exp.tatacon);
         wm->event = WIIUSE_TATACON_CTRL_REMOVED;
         break;
+    case EXP_UDRAW:
+        udraw_disconnected(&wm->exp.udraw);
+        wm->event = WIIUSE_UDRAW_REMOVED;
+        break;
     default:
         break;
     }
@@ -994,6 +1001,10 @@ static void save_state(struct wiimote_t *wm)
         wm->lstate.exp_btns = wm->exp.tatacon.btns;
         break;
 
+    case EXP_UDRAW:
+        //TODO: save coordinates and pressure
+        wm->lstate.exp_btns = wm->exp.udraw.btns;
+        break;
     case EXP_NONE:
         break;
     }

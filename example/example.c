@@ -35,6 +35,7 @@
  */
 
 #include <stdio.h>                      /* for printf */
+#include <wiiuse.h>
 
 #include "wiiuse.h"                     /* for wiimote_t, classic_ctrl_t, etc */
 
@@ -354,6 +355,21 @@ void handle_event(struct wiimote_t* wm) {
 		if (IS_PRESSED(tatacon, TATACON_BUTTON_RIM_RIGHT)) {
 			printf("Tatacon: Right Rim Hit\n");
 		}
+	} else if (wm->exp.type == EXP_UDRAW) {
+		/* udraw gametablet */
+		struct udraw_t* udraw = (udraw_t*)&wm->exp.udraw;
+
+
+		printf("UDraw Pen Position: (%d, %d) \n",udraw->X,udraw->Y);	/* 4095 (0xFFF) on both values means "not touching the tablet" */
+		printf("UDraw Pen Pressure: %d\n",udraw->P); /* 8 means "no pressure" */
+		if (IS_PRESSED(udraw, UDRAW_BUTTON_LOWER)) {
+			printf("UDraw lower button pressed\n");
+		}
+		if (IS_PRESSED(udraw, UDRAW_BUTTON_UPPER)) {
+			printf("UDraw upper button pressed\n");
+		}
+
+		
 	}
 
 	if (wm->exp.type == EXP_MOTION_PLUS ||
@@ -626,13 +642,17 @@ int main(int argc, char** argv) {
 						handle_ctrl_status(wiimotes[i]);
 						printf("Tatacon controller inserted.\n");
 						break;
-
+					case WIIUSE_UDRAW_INSERTED:
+						handle_ctrl_status(wiimotes[i]);
+						printf("UDraw GameTablet inserted.\n");
+						break;
 					case WIIUSE_MOTION_PLUS_ACTIVATED:
 						printf("Motion+ was activated\n");
 						break;
 
 					case WIIUSE_NUNCHUK_REMOVED:
 					case WIIUSE_TATACON_CTRL_REMOVED:
+					case WIIUSE_UDRAW_REMOVED:
 					case WIIUSE_CLASSIC_CTRL_REMOVED:
 					case WIIUSE_GUITAR_HERO_3_CTRL_REMOVED:
 					case WIIUSE_WII_BOARD_CTRL_REMOVED:

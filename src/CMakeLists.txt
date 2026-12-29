@@ -26,6 +26,8 @@ set(SOURCES
 	os.h
 	tatacon.c
 	tatacon.h
+	udraw.c
+	udraw.h
 	util.c
 	wiiuse_internal.h
 	wiiboard.h)

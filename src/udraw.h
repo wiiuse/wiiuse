@@ -9,15 +9,21 @@
 
 #include "wiiuse_internal.h"
 
-#ifdef __cplusplus
+#ifdef __cplusplus 
 extern "C" {
 #endif
-/** @defgroup internal_udraw Internal: UDraw Drawing Tablet */
-/** @{ */
-    int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, unsigned short len);
 
+/** @defgroup internal_udraw Internal: UDraw GameTablet */
+/** @{ */
+int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, unsigned short len);
+
+void udraw_disconnected(struct udraw_t *udraw);
+
+void udraw_event(struct udraw_t *udraw, byte *msg);
 /** @} */
+
 #ifdef __cplusplus
 }
 #endif
-#endif
+
+#endif 
