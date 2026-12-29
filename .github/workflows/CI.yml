@@ -81,10 +81,10 @@ jobs:
   build-windows-mingw:
     runs-on: windows-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { sys: mingw64, env: x86_64 }
-          - { sys: mingw32, env: i686 }
           - { sys: ucrt64,  env: ucrt-x86_64 }
           - { sys: clang64, env: clang-x86_64 }
     steps:
@@ -98,7 +98,6 @@ jobs:
           pacboy: >-
             cmake:p
             ninja:p
-            SDL2:p
             toolchain:p
             windows-default-manifest:p
       - name: Build (shared lib)
