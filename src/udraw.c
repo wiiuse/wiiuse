@@ -5,7 +5,7 @@
 
  #include "udraw.h"
 #include "wiiuse.h"
- #include <stdio.h>  // for printf
+//  #include <stdio.h>  // for printf
  
  
  /**
@@ -18,12 +18,14 @@
   *	@return	Returns 1 if handshake was successful.
   */
 int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, unsigned short len){
-    printf("%X",data);
+    // printf("%X\n",data);
 
     /* when the stylus is not on the surface, the coordinates default to this */
     udraw->X = 0xFFF;
     udraw->Y = 0xFFF;
+    /* Pressure is roughly 8 when not pressed*/
     udraw->P = 8;
+    /*no button presses*/
     udraw->PU_BL_BU = 0b11111000;
 
     /* handshake done */
