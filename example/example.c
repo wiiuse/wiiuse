@@ -35,7 +35,6 @@
  */
 
 #include <stdio.h>                      /* for printf */
-#include <wiiuse.h>
 
 #include "wiiuse.h"                     /* for wiimote_t, classic_ctrl_t, etc */
 

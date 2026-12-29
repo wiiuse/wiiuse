@@ -34,7 +34,7 @@
  *	that are sent from the wiimote to us.
  */
 
-#include "wiiuse_internal.h"
+ #include "wiiuse_internal.h"
 #include "events.h"
 
 #include "classic.h"       /* for classic_ctrl_disconnected, etc */
@@ -1002,7 +1002,9 @@ static void save_state(struct wiimote_t *wm)
         break;
 
     case EXP_UDRAW:
-        //TODO: save coordinates and pressure
+        wm->lstate.exp_udraw_x = wm->exp.udraw.x;
+        wm->lstate.exp_udraw_y = wm->exp.udraw.y;
+        wm->lstate.exp_udraw_pressure = wm->exp.udraw.pressure;
         wm->lstate.exp_btns = wm->exp.udraw.btns;
         break;
     case EXP_NONE:
@@ -1181,6 +1183,11 @@ int state_changed(struct wiimote_t *wm)
         STATE_CHANGED(wm->lstate.exp_btns, wm->exp.tatacon.btns);
         break;
 
+    case EXP_UDRAW:
+        STATE_CHANGED(wm->lstate.exp_btns, wm->exp.udraw.btns);
+        STATE_CHANGED(wm->lstate.exp_udraw_x, wm->exp.udraw.x);
+        STATE_CHANGED(wm->lstate.exp_udraw_y, wm->exp.udraw.y);
+        break;
     case EXP_NONE:
     {
         break;
