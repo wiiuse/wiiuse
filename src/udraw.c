@@ -110,6 +110,7 @@ void udraw_event(struct udraw_t *udraw, byte *msg){
     /* pen pressure */
     udraw->pressure = (pressure_lower_byte | ((pressure_bit_and_buttons & 0x04) << (8-2)));
     /* pen buttons */
-    udraw->btns = !(pressure_bit_and_buttons & UDRAW_BUTTON_ALL);
+    udraw->btns = (~pressure_bit_and_buttons) & UDRAW_BUTTON_ALL;
+
 }
 

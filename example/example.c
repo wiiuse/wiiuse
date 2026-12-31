@@ -359,8 +359,8 @@ void handle_event(struct wiimote_t* wm) {
 		struct udraw_t* udraw = (udraw_t*)&wm->exp.udraw;
 
 
-		printf("UDraw Pen Position: (%d, %d) \n",udraw->X,udraw->Y);	/* 4095 (0xFFF) on both values means "not touching the tablet" */
-		printf("UDraw Pen Pressure: %d\n",udraw->P); /* 8 means "no pressure" */
+		printf("UDraw Pen Position: (%d, %d) \n",udraw->x,udraw->y);	/* 4095 (0xFFF) on both values means "not touching the tablet" */
+		printf("UDraw Pen Pressure: %d\n",udraw->pressure); /* 8 means "no pressure" */
 		if (IS_PRESSED(udraw, UDRAW_BUTTON_LOWER)) {
 			printf("UDraw lower button pressed\n");
 		}
