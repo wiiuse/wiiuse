@@ -67,8 +67,7 @@ int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, uns
     /* Pressure is roughly 8 when not pressed*/
     udraw->pressure = UDRAW_PRESSURE_NONE;
 
-    /* buttons are 1 when not pressed. */
-    udraw->btns = UDRAW_BUTTON_ALL;
+    udraw->btns = 0;
     /* handshake done */
     wm->exp.type = EXP_UDRAW;
 

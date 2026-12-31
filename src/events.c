@@ -34,7 +34,7 @@
  *	that are sent from the wiimote to us.
  */
 
- #include "wiiuse_internal.h"
+#include "wiiuse_internal.h"
 #include "events.h"
 
 #include "classic.h"       /* for classic_ctrl_disconnected, etc */
@@ -46,7 +46,7 @@
 #include "nunchuk.h"       /* for nunchuk_disconnected, etc */
 #include "wiiboard.h"      /* for wii_board_disconnected, etc */
 #include "tatacon.h"       /* for tatacon_disconnected, etc */
-#include "udraw.h"         // for udraw
+#include "udraw.h"         /* for udraw */
 
 #include "os.h" /* for wiiuse_os_poll */
 
@@ -1187,6 +1187,7 @@ int state_changed(struct wiimote_t *wm)
         STATE_CHANGED(wm->lstate.exp_btns, wm->exp.udraw.btns);
         STATE_CHANGED(wm->lstate.exp_udraw_x, wm->exp.udraw.x);
         STATE_CHANGED(wm->lstate.exp_udraw_y, wm->exp.udraw.y);
+        STATE_CHANGED(wm->lstate.exp_udraw_pressure, wm->exp.udraw.pressure);
         break;
     case EXP_NONE:
     {
