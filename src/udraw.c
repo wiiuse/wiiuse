@@ -48,18 +48,18 @@
 #include "udraw.h"
 #include "wiiuse.h"
 #include <string.h> /* for memset */
- 
- 
- /**
-  *	@brief Handle the handshake data from the uDraw tablet.
-  *
-  *	@param udraw	A pointer to a udraw_t structure.
-  *	@param data		The data read in from the device.
-  *	@param len		The length of the data block, in bytes.
-  *
-  *	@return	Returns 1 if handshake was successful.
-  */
-int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, unsigned short len){
+
+/**
+ *	@brief Handle the handshake data from the uDraw tablet.
+ *
+ *	@param udraw	A pointer to a udraw_t structure.
+ *	@param data		The data read in from the device.
+ *	@param len		The length of the data block, in bytes.
+ *
+ *	@return	Returns 1 if handshake was successful.
+ */
+int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, unsigned short len)
+{
 
     /* when the stylus is not on the surface, the coordinates default to 4095 */
     udraw->x = UDRAW_PEN_OUTSIDE;
@@ -82,10 +82,7 @@ int udraw_handshake(struct wiimote_t *wm, struct udraw_t *udraw, byte *data, uns
  *
  *	@param udraw    A pointer to a udraw_t structure.
  */
-void udraw_disconnected(struct udraw_t *udraw) { 
-    memset(udraw, 0, sizeof(struct udraw_t)); 
-}
-
+void udraw_disconnected(struct udraw_t *udraw) { memset(udraw, 0, sizeof(struct udraw_t)); }
 
 /**
  *	@brief Handle udraw event.
@@ -93,23 +90,22 @@ void udraw_disconnected(struct udraw_t *udraw) {
  *	@param udraw	A pointer to a udraw_t structure.
  *	@param msg		The message specified in the event packet.
  */
-void udraw_event(struct udraw_t *udraw, byte *msg){
+void udraw_event(struct udraw_t *udraw, byte *msg)
+{
     /* get raw bytes */
-    uint8_t x_lower_byte                = msg[0];
-    uint8_t y_lower_byte                = msg[1];
-    uint8_t y_x_upper_bytes             = msg[2];
-    uint8_t pressure_lower_byte         = msg[3];
+    uint8_t x_lower_byte        = msg[0];
+    uint8_t y_lower_byte        = msg[1];
+    uint8_t y_x_upper_bytes     = msg[2];
+    uint8_t pressure_lower_byte = msg[3];
     /* byte 4 has nothing */
-    uint8_t pressure_bit_and_buttons    = msg[5];
+    uint8_t pressure_bit_and_buttons = msg[5];
 
     /* construct usable values */
     /* pen location */
-    udraw->x = x_lower_byte  | ((y_x_upper_bytes & 0x0F) << 8);
-    udraw->y = y_lower_byte | ((y_x_upper_bytes & 0xF0) << (8-4));  
+    udraw->x = x_lower_byte | ((y_x_upper_bytes & 0x0F) << 8);
+    udraw->y = y_lower_byte | ((y_x_upper_bytes & 0xF0) << (8 - 4));
     /* pen pressure */
-    udraw->pressure = (pressure_lower_byte | ((pressure_bit_and_buttons & 0x04) << (8-2)));
+    udraw->pressure = (pressure_lower_byte | ((pressure_bit_and_buttons & 0x04) << (8 - 2)));
     /* pen buttons */
     udraw->btns = (~pressure_bit_and_buttons) & UDRAW_BUTTON_ALL;
-
 }
-

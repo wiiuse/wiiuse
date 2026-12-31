@@ -48,10 +48,9 @@
 #ifndef UDRAW_H_INCLUDED
 #define UDRAW_H_INCLUDED
 
-
 #include "wiiuse_internal.h"
 
-#ifdef __cplusplus 
+#ifdef __cplusplus
 extern "C" {
 #endif
 
