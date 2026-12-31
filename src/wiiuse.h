@@ -71,7 +71,6 @@
 #ifndef WIIUSE_H_INCLUDED
 #define WIIUSE_H_INCLUDED
 
-
 #define WIIUSE_MAJOR 0
 #define WIIUSE_MINOR 16
 #define WIIUSE_MICRO 0
