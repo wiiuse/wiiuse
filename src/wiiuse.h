@@ -705,10 +705,10 @@ typedef struct wii_board_t
  */
 typedef struct udraw_t {
 
-    uint16_t x;     // Left/Right coordinate
-    uint16_t y;     // Down/Up coordinate
-    uint16_t pressure;     // Pen Pressure
-    uint8_t btns;   // Pen Buttons. use UDRAW_BUTTON_LOWER and UDRAW_BUTTON_UPPER bitmasks to read buttons
+    uint16_t x;     /* Left/Right coordinate */
+    uint16_t y;     /* Down/Up coordinate */
+    uint16_t pressure;     /* Pen Pressure */
+    uint8_t btns;   /* Pen Buttons. use UDRAW_BUTTON_LOWER and UDRAW_BUTTON_UPPER bitmasks to read buttons */
 
 } udraw_t;
 
