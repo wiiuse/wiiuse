@@ -46,6 +46,7 @@
 #include "nunchuk.h"       /* for nunchuk_disconnected, etc */
 #include "wiiboard.h"      /* for wii_board_disconnected, etc */
 #include "tatacon.h"       /* for tatacon_disconnected, etc */
+#include "udraw.h"         /* for udraw */
 
 #include "os.h" /* for wiiuse_os_poll */
 
@@ -685,6 +686,9 @@ static void handle_expansion(struct wiimote_t *wm, byte *msg)
     case EXP_TATACON:
         tatacon_event(&wm->exp.tatacon, msg);
         break;
+    case EXP_UDRAW:
+        udraw_event(&wm->exp.udraw, msg);
+        break;
     default:
         break;
     }
@@ -827,6 +831,12 @@ void handshake_expansion(struct wiimote_t *wm, byte *data, uint16_t len)
         gotIt = 1;
         break;
 
+    case EXP_ID_CODE_UDRAW:
+        udraw_handshake(wm, &wm->exp.udraw, handshake_buf, EXP_HANDSHAKE_LEN);
+        wm->event = WIIUSE_UDRAW_INSERTED;
+        gotIt = 1;
+        break;
+
     default:
         WIIUSE_WARNING("Unknown expansion type. Code: 0x%x", id);
         break;
@@ -893,6 +903,10 @@ void disable_expansion(struct wiimote_t *wm)
     case EXP_TATACON:
         tatacon_disconnected(&wm->exp.tatacon);
         wm->event = WIIUSE_TATACON_CTRL_REMOVED;
+        break;
+    case EXP_UDRAW:
+        udraw_disconnected(&wm->exp.udraw);
+        wm->event = WIIUSE_UDRAW_REMOVED;
         break;
     default:
         break;
@@ -987,6 +1001,12 @@ static void save_state(struct wiimote_t *wm)
         wm->lstate.exp_btns = wm->exp.tatacon.btns;
         break;
 
+    case EXP_UDRAW:
+        wm->lstate.exp_udraw_x = wm->exp.udraw.x;
+        wm->lstate.exp_udraw_y = wm->exp.udraw.y;
+        wm->lstate.exp_udraw_pressure = wm->exp.udraw.pressure;
+        wm->lstate.exp_btns = wm->exp.udraw.btns;
+        break;
     case EXP_NONE:
         break;
     }
@@ -1163,6 +1183,12 @@ int state_changed(struct wiimote_t *wm)
         STATE_CHANGED(wm->lstate.exp_btns, wm->exp.tatacon.btns);
         break;
 
+    case EXP_UDRAW:
+        STATE_CHANGED(wm->lstate.exp_btns, wm->exp.udraw.btns);
+        STATE_CHANGED(wm->lstate.exp_udraw_x, wm->exp.udraw.x);
+        STATE_CHANGED(wm->lstate.exp_udraw_y, wm->exp.udraw.y);
+        STATE_CHANGED(wm->lstate.exp_udraw_pressure, wm->exp.udraw.pressure);
+        break;
     case EXP_NONE:
     {
         break;

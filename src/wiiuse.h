@@ -235,6 +235,15 @@
 #define TATACON_BUTTON_ALL              0x78
 /** @} */
 
+/** @name uDraw button masks */
+/** @{ */
+#define UDRAW_BUTTON_UPPER              0x01
+#define UDRAW_BUTTON_LOWER              0x02
+#define UDRAW_BUTTON_ALL                0x03
+#define UDRAW_PRESSURE_NONE             8
+#define UDRAW_PEN_OUTSIDE               0xFFF
+/** @} */
+
 /** @name Wiimote option flags */
 /** @{ */
 #define WIIUSE_SMOOTHING     0x01
@@ -256,6 +265,7 @@
 #define EXP_MOTION_PLUS_NUNCHUK 6 /* Motion+ in nunchuk pass-through mode */
 #define EXP_MOTION_PLUS_CLASSIC 7 /* Motion+ in classic ctr. pass-through mode */
 #define EXP_TATACON 8
+#define EXP_UDRAW 9
 /** @} */
 
 /** @brief IR correction types */
@@ -690,6 +700,18 @@ typedef struct wii_board_t
 } wii_board_t;
 
 /**
+ *	@brief uDraw GameTablet "expansion" device.
+ */
+typedef struct udraw_t 
+{
+    uint16_t x;     /* Left/Right coordinate */
+    uint16_t y;     /* Down/Up coordinate */
+    uint16_t pressure;     /* Pen Pressure */
+    uint8_t btns;   /* Pen Buttons. use UDRAW_BUTTON_LOWER and UDRAW_BUTTON_UPPER bitmasks to read buttons */
+} udraw_t;
+
+
+/**
  *	@brief Generic expansion device plugged into wiimote.
  */
 typedef struct expansion_t
@@ -705,6 +727,7 @@ typedef struct expansion_t
         struct guitar_hero_3_t gh3;
         struct wii_board_t wb;
         struct tatacon_t tatacon;
+        struct udraw_t udraw;
     };
 } expansion_t;
 
@@ -747,6 +770,10 @@ typedef struct wiimote_state_t
 
     struct orient_t orient;
     uint16_t btns;
+    
+    /* udraw */
+    uint16_t exp_udraw_x, exp_udraw_y;
+    uint16_t exp_udraw_pressure;
 
     struct vec3w_t accel;
 } wiimote_state_t;
@@ -774,7 +801,9 @@ typedef enum WIIUSE_EVENT_TYPE {
     WIIUSE_MOTION_PLUS_ACTIVATED,
     WIIUSE_MOTION_PLUS_REMOVED,
     WIIUSE_TATACON_CTRL_INSERTED,
-    WIIUSE_TATACON_CTRL_REMOVED
+    WIIUSE_TATACON_CTRL_REMOVED,
+    WIIUSE_UDRAW_INSERTED,
+    WIIUSE_UDRAW_REMOVED
 } WIIUSE_EVENT_TYPE;
 
 /**
