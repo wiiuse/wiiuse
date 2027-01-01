@@ -242,7 +242,6 @@
 #define UDRAW_BUTTON_ALL                0x03
 #define UDRAW_PRESSURE_NONE             8
 #define UDRAW_PEN_OUTSIDE               0xFFF
-
 /** @} */
 
 /** @name Wiimote option flags */
@@ -703,13 +702,12 @@ typedef struct wii_board_t
 /**
  *	@brief uDraw GameTablet "expansion" device.
  */
-typedef struct udraw_t {
-
+typedef struct udraw_t 
+{
     uint16_t x;     /* Left/Right coordinate */
     uint16_t y;     /* Down/Up coordinate */
     uint16_t pressure;     /* Pen Pressure */
     uint8_t btns;   /* Pen Buttons. use UDRAW_BUTTON_LOWER and UDRAW_BUTTON_UPPER bitmasks to read buttons */
-
 } udraw_t;
 
 
